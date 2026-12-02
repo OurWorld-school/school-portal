@@ -59,7 +59,7 @@ const CreateCommutativeResult: React.FC = () => {
   const [year, setYear] = useState("");
   const [TotalScore, setTotalScore] = useState(0);
   const [TotalAverage, setTotalAverage] = useState(0);
-  //   const [Position, setPosition] = useState("");
+  const [Position, setPosition] = useState("");
   const [numberInClass, setNumberInClass] = useState(Number);
   const [TotalGrade, setTotalGrade] = useState("");
   //  const [Signature, setSignature]=useState('')
@@ -276,7 +276,7 @@ const CreateCommutativeResult: React.FC = () => {
       TotalScore: TotalScore,
       TotalGrade: selectedGrades,
       TotalAverage: TotalAverage,
-      //   Position: Position,
+      Position: Position.trim(),
       term: term,
       Remark: Remark,
       HmRemark: HmRemark,
@@ -306,7 +306,7 @@ const CreateCommutativeResult: React.FC = () => {
           setHmRemark("");
           setSchool("");
           setSubjects("");
-          //   setPosition(" ");
+          setPosition("");
           setSchoolRegNumber(" ");
           setTotalScore(Number);
           setTotalGrade(" ");
@@ -830,6 +830,18 @@ const CreateCommutativeResult: React.FC = () => {
                         ))}
                     </Select>
                   </FormControl>
+                  <TextField
+                    variant="outlined"
+                    margin="normal"
+                    fullWidth
+                    id="Position"
+                    label="Position (Optional)"
+                    name="Position"
+                    autoComplete="Position"
+                    placeholder="Leave blank to hide position on result sheet"
+                    value={Position}
+                    onChange={(e) => setPosition(e.target.value)}
+                  />
                   <TextField
                     variant="outlined"
                     margin="normal"

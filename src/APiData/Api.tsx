@@ -57,6 +57,7 @@ export const DirectorsRemarkApi = `${Base_Url}/api/DirectorsGrade/`;
 export const CommulativeApi = `${Base_Url}/api/Commutative/`;
 export const CommulativeCheckApi = `${Base_Url}/api/Commutative/results/`;
 export const CommulativePositionApi = `${Base_Url}/api/Commutative/update-positions/`;
+export const UpdateCommulativePositionApi = `${Base_Url}/api/Commutative/updateResultPosition/`;
 export const CommulativeDeactivateEditApi = `${Base_Url}/api/Commutative/deactivateResultEdit/`;
 
 export const ScratchCardApi = `${Base_Url}/api/ScratchCard/`;

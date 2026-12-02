@@ -25,6 +25,7 @@ import {
   CommulativeApi,
   CommulativeDeactivateEditApi,
   CommulativePositionApi,
+  UpdateCommulativePositionApi,
   ResultApi,
   SubjectMarksApi,
   SubjectsApi,
@@ -218,7 +219,7 @@ const AdminViewCommulative = () => {
     e.preventDefault();
     setLoading(true);
     const data: any = {
-      Position: Position,
+      Position: Position.trim(),
       numberInClass: numberInClass,
     };
 
@@ -228,7 +229,7 @@ const AdminViewCommulative = () => {
     };
 
     axios
-      .put(CommulativePositionApi + userId, data, headers)
+      .put(UpdateCommulativePositionApi + userId, data, headers)
 
       .then((res) => {
         console.log(res.data);
@@ -593,8 +594,9 @@ const AdminViewCommulative = () => {
                           margin="normal"
                           fullWidth
                           id="Position"
-                          label="Position (e.g. 1st, 2nd, 3rd)"
+                          label="Position (Optional - leave empty to hide)"
                           name="Position"
+                          placeholder="e.g. 1st, 2nd, 3rd or leave blank"
                           autoFocus
                           value={Position}
                           onChange={(e) => setPosition(e.target.value)}

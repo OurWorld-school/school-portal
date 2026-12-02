@@ -244,7 +244,7 @@ const UpdateCommulativeResult = () => {
       TotalScore: TotalScore,
       TotalAverage: TotalAverage,
       TotalGrade: selectedGrades,
-      Position: Position,
+      Position: Position.trim(),
       Remark: Remark,
       HmRemark: HmRemark,
       subjects: subjectsList.map((item) => ({
@@ -524,8 +524,9 @@ const UpdateCommulativeResult = () => {
                 margin="normal"
                 fullWidth
                 id="Position"
-                label="Position in Class"
+                label="Position in Class (Optional)"
                 type="text"
+                placeholder="Leave blank to hide position on result sheet"
                 value={Position}
                 onChange={(e) => setPosition(e.target.value)}
               />

@@ -52,7 +52,7 @@ const UpdateResult = () => {
   const [year, setYear] = useState("");
   const [TotalScore, setTotalScore] = useState(0);
   const [TotalAverage, setTotalAverage] = useState(0);
-  //   const [Position, setPosition] = useState("");
+  const [Position, setPosition] = useState("");
   const [numberInClass, setNumberInClass] = useState(Number);
   const [TotalGrade, setTotalGrade] = useState("");
   //  const [Signature, setSignature]=useState('')
@@ -134,6 +134,7 @@ const UpdateResult = () => {
       console.log(data);
 
       setUserDatas(data);
+      setPosition(data?.Position || "");
     };
 
     fetchPosts();
@@ -208,7 +209,7 @@ const UpdateResult = () => {
       TotalScore: TotalScore,
       TotalGrade: selectedGrades,
       TotalAverage: TotalAverage,
-      //   Position: Position,
+      Position: Position.trim(),
       term: term,
       Remark: Remark,
       HmRemark: HmRemark,
@@ -237,7 +238,7 @@ const UpdateResult = () => {
           setHmRemark("");
           setSchool("");
           setSubjects("");
-          //   setPosition(" ");
+          setPosition("");
           setSchoolRegNumber(" ");
           setTotalScore(Number);
           setTotalGrade(" ");
@@ -534,6 +535,18 @@ const UpdateResult = () => {
                         ))}
                     </Select>
                   </FormControl>
+                  <TextField
+                    variant="outlined"
+                    margin="normal"
+                    fullWidth
+                    id="Position"
+                    label="Position (Optional)"
+                    name="Position"
+                    autoComplete="Position"
+                    placeholder="Leave blank to hide position on result sheet"
+                    value={Position}
+                    onChange={(e) => setPosition(e.target.value)}
+                  />
                   <TextField
                     variant="outlined"
                     margin="normal"

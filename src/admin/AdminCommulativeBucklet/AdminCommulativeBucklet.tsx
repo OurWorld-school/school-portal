@@ -479,7 +479,9 @@ const AdminCommulativeBucklet = () => {
               <th>Total Score</th>
               <th>Total Average</th>
               <th>Total Grade</th>
-              <th>Position</th>
+              {usersData?.some(
+                (r: any) => r?.Position && String(r.Position).trim() !== ""
+              ) && <th>Position</th>}
               <th>Number In Class</th>
               <th>Form Teacher Remark</th>
               <th>Head Teacher</th>
@@ -546,7 +548,9 @@ const AdminCommulativeBucklet = () => {
                   <td>{row?.TotalScore}</td>
                   <td>{row?.TotalAverage != null ? parseFloat(row.TotalAverage).toFixed(2) : ''}</td>
                   <td>{row?.TotalGrade}</td>
-                  <td>{row?.Position}</td>
+                  {usersData?.some(
+                    (r: any) => r?.Position && String(r.Position).trim() !== ""
+                  ) && <td>{row?.Position}</td>}
 
                   <td>{row?.numberInClass} </td>
                   <td>{row?.Remark}</td>

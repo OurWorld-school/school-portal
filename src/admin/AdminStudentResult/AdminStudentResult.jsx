@@ -187,7 +187,10 @@ const AdminStudentResult = () => {
                         <th>TOTAL SCORE</th>
                         <th>TOTAL AVERAGE</th>
                         <th>TOTAL GRADE</th>
-                        <th>POSITION</th>
+                        {viewResult?.Position &&
+                          String(viewResult.Position).trim() !== "" && (
+                            <th>POSITION</th>
+                          )}
                         <th>OUT OF</th>
                         <th>FORM TEACHER REMARK</th>
                         <th>HEAD TEACHER REMARK</th>
@@ -198,7 +201,10 @@ const AdminStudentResult = () => {
                         <td>{viewResult?.TotalScore} </td>
                         <td>{viewResult?.TotalAverage} </td>
                         <td>{viewResult?.TotalGrade} </td>
-                        <td>{viewResult?.Position} </td>
+                        {viewResult?.Position &&
+                          String(viewResult.Position).trim() !== "" && (
+                            <td>{viewResult?.Position} </td>
+                          )}
                         <td>{viewResult?.numberInClass} </td>
                         <td>{viewResult?.Remark} </td>
                         <td>{viewResult?.HmRemark?.replace(/_/g, " ")} </td>

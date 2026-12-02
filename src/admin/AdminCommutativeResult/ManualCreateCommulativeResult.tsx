@@ -54,7 +54,7 @@ const ManualCreateCommulativeResult = () => {
   const [year, setYear] = useState("");
   const [TotalScore, setTotalScore] = useState(0);
   const [TotalAverage, setTotalAverage] = useState(0);
-  //   const [Position, setPosition] = useState("");
+  const [Position, setPosition] = useState("");
   const [numberInClass, setNumberInClass] = useState(Number);
   const [TotalGrade, setTotalGrade] = useState("");
   //  const [Signature, setSignature]=useState('')
@@ -324,7 +324,7 @@ const ManualCreateCommulativeResult = () => {
       TotalScore: grandTotalScore,
       TotalGrade: selectedGrades,
       TotalAverage: grandTotalAverage,
-      //   Position: Position,
+      Position: Position.trim(),
       term: term,
       Remark: Remark,
       HmRemark: HmRemark,
@@ -354,7 +354,7 @@ const ManualCreateCommulativeResult = () => {
           setHmRemark("");
           setSchool("");
           setSubjects("");
-          //   setPosition(" ");
+          setPosition("");
           setSchoolRegNumber(" ");
           setTotalScore(Number);
           setTotalGrade(" ");
@@ -918,6 +918,18 @@ const ManualCreateCommulativeResult = () => {
                         ))}
                     </Select>
                   </FormControl>
+                  <TextField
+                    variant="outlined"
+                    margin="normal"
+                    fullWidth
+                    id="Position"
+                    label="Position (Optional)"
+                    name="Position"
+                    autoComplete="Position"
+                    placeholder="Leave blank to hide position on result sheet"
+                    value={Position}
+                    onChange={(e) => setPosition(e.target.value)}
+                  />
                   <TextField
                     variant="outlined"
                     margin="normal"

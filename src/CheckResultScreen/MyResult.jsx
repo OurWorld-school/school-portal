@@ -226,7 +226,10 @@ export const MyResult = React.forwardRef((props, ref) => {
                             <th>TOTAL SCORE</th>
                             <th>TOTAL AVERAGE</th>
                             <th>TOTAL GRADE</th>
-                            <th>POSITION</th>
+                            {items?.Position &&
+                              String(items.Position).trim() !== "" && (
+                                <th>POSITION</th>
+                              )}
                             <th>OUT OF</th>
                             <th>FORM TEACHER REMARK</th>
                             <th>HEAD TEACHER REMARK</th>
@@ -237,7 +240,10 @@ export const MyResult = React.forwardRef((props, ref) => {
                             <td>{items?.TotalScore} </td>
                             <td>{items?.TotalAverage} </td>
                             <td>{items?.TotalGrade} </td>
-                            <td>{items?.Position} </td>
+                            {items?.Position &&
+                              String(items.Position).trim() !== "" && (
+                                <td>{items?.Position} </td>
+                              )}
                             <td>{items?.numberInClass} </td>
                             <td>{items?.Remark} </td>
                             <td>{items?.HmRemark?.replace(/_/g, " ")} </td>

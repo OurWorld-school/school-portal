@@ -182,9 +182,10 @@ const AdminViewResult = () => {
   const handleClose = () => setShow(false);
   const [userId, setUseId] = React.useState(null);
 
-  const handleShow = (_id: any) => {
+  const handleShow = (row: any) => {
     setShow(true);
-    setUseId(_id);
+    setUseId(row?._id);
+    setPosition(row?.Position || "");
   };
   const handleLoader = () => {
     setLoading(true);
@@ -304,7 +305,7 @@ const AdminViewResult = () => {
     setLoading(true);
     const data: any = {
       //   user: user,
-      Position: Position,
+      Position: Position.trim(),
     };
 
     const headers: any = {
@@ -323,7 +324,7 @@ const AdminViewResult = () => {
         if (res.data) {
           //   setUser("");
 
-          setPosition(" ");
+          setPosition("");
 
           console.log(res.data);
           toast.success("post sucessful");
@@ -555,7 +556,7 @@ const AdminViewResult = () => {
                     {" "}
                     <Button
                       className="btn-sm"
-                      onClick={() => handleShow(row?._id)}
+                      onClick={() => handleShow(row)}
                     >
                       <FaEdit />{" "}
                     </Button>
@@ -572,9 +573,10 @@ const AdminViewResult = () => {
                           margin="normal"
                           fullWidth
                           id="Position"
-                          label="Position"
+                          label="Position (Optional - leave empty to hide)"
                           name="Position"
                           autoComplete="Position"
+                          placeholder="e.g. 1st, 2nd, 3rd or leave blank"
                           autoFocus
                           value={Position}
                           onChange={(e) => setPosition(e.target.value)}
